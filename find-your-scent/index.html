@@ -837,8 +837,7 @@ function showResults() {
   }).filter(s => s.hits > 0)
     .sort((a, b) => b.hits - a.hits || a.families.length - b.families.length);
 
-  const browseMode = picks.length === 1 || picks.some(p => p === 'christmas' || p === 'pumpkin');
-  const results = browseMode ? scored : scored.slice(0, TOP_N);
+  const results = scored;
 
   // Build tags
   selectedTags.innerHTML = picks.map(p =>
@@ -846,7 +845,7 @@ function showResults() {
 
   // Subtitle
   resultsSub.textContent = results.length
-    ? browseMode
+    ? picks.length === 1
         ? `Here are all ${results.length} scents in this category.`
         : `Based on your picks, here are your top ${results.length} matches.`
     : 'Hmm — no close matches. Try a different combination.';
