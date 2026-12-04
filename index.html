@@ -466,6 +466,93 @@
         }
         .product-btn-soon:hover { background: transparent; color: var(--lgray); }
 
+        /* ── CART ─────────────────────────────────────────────────────── */
+        .cart-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: linear-gradient(to top, #7a1a00, #c0390a, #e8600a, #f5a623, #ffe066);
+            color: #fff; padding: 10px 20px; border-radius: 30px;
+            border: none; cursor: pointer; transition: filter 0.2s;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5); white-space: nowrap;
+        }
+        .cart-btn:hover { filter: brightness(1.15); }
+        .cart-badge {
+            background: rgba(255,255,255,0.9); color: var(--ember);
+            border-radius: 50%; min-width: 18px; height: 18px;
+            font-size: 10px; font-weight: 700; line-height: 18px;
+            text-align: center; display: none; padding: 0 2px;
+        }
+        .cart-badge.has-items { display: inline-block; }
+        .cart-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 1200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+        .cart-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0;
+            width: 360px; max-width: 95vw; background: var(--ivory);
+            z-index: 1300; display: flex; flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: -4px 0 32px rgba(0,0,0,0.2);
+        }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-drawer-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 18px 24px; background: var(--charcoal); color: #fff;
+        }
+        .cart-drawer-title {
+            font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700;
+        }
+        .cart-close-btn {
+            background: none; border: none; color: #fff; font-size: 1.6rem;
+            line-height: 1; cursor: pointer; opacity: 0.75; transition: opacity 0.2s;
+        }
+        .cart-close-btn:hover { opacity: 1; }
+        .cart-body { flex: 1; overflow-y: auto; padding: 0 24px; }
+        .cart-empty-state {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; min-height: 220px; gap: 10px;
+            color: var(--lgray); text-align: center; padding: 40px 20px;
+        }
+        .cart-empty-state svg { opacity: 0.3; }
+        .cart-empty-state p { font-size: 0.84rem; line-height: 1.6; }
+        .cart-item {
+            display: flex; align-items: center; padding: 13px 0;
+            gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.07);
+        }
+        .cart-item-name { flex: 1; font-size: 0.82rem; font-weight: 500; color: var(--charcoal); }
+        .cart-item-del {
+            background: none; border: none; color: var(--lgray);
+            cursor: pointer; font-size: 1.15rem; line-height: 1;
+            padding: 4px 6px; border-radius: 50%; transition: color 0.15s; flex-shrink: 0;
+        }
+        .cart-item-del:hover { color: var(--ember); }
+        .cart-foot {
+            padding: 18px 24px; border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .cart-tally { font-size: 0.78rem; color: var(--gray); text-align: center; font-weight: 500; }
+        .cart-order-btn {
+            display: block; width: 100%; text-align: center; padding: 13px;
+            background: var(--ember); color: #fff; font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; border: none; border-radius: 2px;
+            cursor: pointer; text-decoration: none; transition: filter 0.2s;
+        }
+        .cart-order-btn:hover { filter: brightness(1.15); }
+        .cart-order-btn[disabled] { opacity: 0.45; pointer-events: none; }
+        .cart-clear-btn {
+            background: none; border: none; color: var(--lgray);
+            font-size: 0.7rem; font-family: 'Poppins', sans-serif;
+            cursor: pointer; text-align: center; text-transform: uppercase;
+            letter-spacing: 0.08em; text-decoration: underline;
+            transition: color 0.15s; display: none;
+        }
+        .cart-clear-btn.visible { display: block; }
+        .cart-clear-btn:hover { color: var(--ember); }
+
         /* â”€â”€ STORY SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .story-section {
             background: linear-gradient(145deg, #2c0e00 0%, #5c2400 45%, #1e0a00 100%);
@@ -817,7 +904,7 @@ function toggleMusic() {
         <li><a href="find-your-scent/">Find Your Scent</a></li>
         <li><a href="order.html">Order</a></li>
     </ul>
-    <a href="order.html" class="nav-cta">Order Now</a>
+    <button class="cart-btn" id="cartBtn">Cart <span class="cart-badge" id="cartBadge"></span></button>
     <div class="hamburger" id="hamburger">
         <span></span><span></span><span></span>
     </div>
@@ -831,6 +918,20 @@ function toggleMusic() {
     <a href="reviews.html">Reviews</a>
     <a href="find-your-scent/">Find Your Scent</a>
     <a href="order.html">Order Now</a>
+</div>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-head">
+        <span class="cart-drawer-title">Your Cart</span>
+        <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot">
+        <div class="cart-tally" id="cartTally"></div>
+        <a href="order.html" class="cart-order-btn" id="cartOrderBtn">Place Order</a>
+        <button class="cart-clear-btn" id="cartClearBtn">Clear Cart</button>
+    </div>
 </div>
 
 <!-- HERO -->
@@ -875,7 +976,7 @@ function toggleMusic() {
                     <h3 class="product-name">Amber Noir Final Score</h3>
                     <p class="product-aka">Amber Noir</p>
                     <p class="product-desc">A rich amber fragrance with plum and citrus opening notes, jasmine at the heart, and a warm foundation of musk and amyris. The kind of scent that doesn't start trouble. It just finishes it.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -889,7 +990,7 @@ function toggleMusic() {
                     <h3 class="product-name">Apple Pie Alibi</h3>
                     <p class="product-aka">Hot Apple Pie</p>
                     <p class="product-desc">Warm apples, cinnamon, nutmeg, and brown sugar come together like a fresh-baked apple pie. Maxwell's alibi is airtight. The pie tin, however, is empty.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -905,7 +1006,7 @@ function toggleMusic() {
                     <p class="product-desc">A ripe-apple scent with crisp bright fruit and a hint of warm spice, like a fresh orchard haul loaded straight into the getaway truck.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Apricot Grove Smuggler's Cove -->
@@ -918,7 +1019,7 @@ function toggleMusic() {
                     <h3 class="product-name">Apricot Grove Smuggler's Cove</h3>
                     <p class="product-aka">Apricot Grove</p>
                     <p class="product-desc">Ripe apricot, juicy nectarine, and fresh pear soften into jasmine, vanilla, patchouli, and vetiver. A hidden treasure, ripe for the taking.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -934,7 +1035,7 @@ function toggleMusic() {
                     <p class="product-desc">Maple and cinnamon open with warm autumn sweetness before melting into creamy milk, sandalwood, orange blossom, heliotrope, and soft vanilla. They say the house always wins, yet Maxwell never leaves the table empty-handed.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Autumn Glow on the Low -->
@@ -949,7 +1050,7 @@ function toggleMusic() {
                     <p class="product-desc">Warm apple, cinnamon, and clove blend with cranberry, eucalyptus, pine, juniper, and cedar, balancing autumn spice with the freshness of chilly evening air. Maxwell's keeping this one tucked away until the heat dies down.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Apple Cinnamon Crime Ring -->
@@ -962,7 +1063,7 @@ function toggleMusic() {
                     <h3 class="product-name">Apple Cinnamon Crime Ring</h3>
                     <p class="product-aka">Apple Cinnamon</p>
                     <p class="product-desc">Grand theft apple meets possession of cinnamon. A warm, sweet, comforting blend that's guilty on all counts.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -976,7 +1077,7 @@ function toggleMusic() {
                     <h3 class="product-name">Baccarat Rogue Five-O</h3>
                     <p class="product-aka">Baccarat Rouge 540 (MFK)</p>
                     <p class="product-desc">Maxwell went rogue and somehow slipped away with one of luxury fragrance's best-kept secrets. Jasmine, saffron, cedarwood, amber, and ambroxan create a warm, airy scent that smells like quiet wealth, private clubs, and just enough confidence to outrun Five-O.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -990,7 +1091,7 @@ function toggleMusic() {
                     <h3 class="product-name">BAIES &amp; Switch</h3>
                     <p class="product-aka">BAIES (Diptyque)</p>
                     <p class="product-desc">Maxwell somehow came into possession of a legendary French formula. Tart blackcurrant berries, aromatic green leaves, and elegant rose create a fresh, refined scent that smells like a wealthy Upper East Side widow with old-money taste.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1004,7 +1105,7 @@ function toggleMusic() {
                     <h3 class="product-name">Bamboo &amp; Coconut Bamboozled</h3>
                     <p class="product-aka">Bamboo &amp; Coconut</p>
                     <p class="product-desc">Fresh spearmint and pineapple mingle with crisp bamboo and green florals, softened by creamy coconut and coconut milk for a fresh, luxurious spa-like escape that is a little too good to be true.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1018,7 +1119,7 @@ function toggleMusic() {
                     <h3 class="product-name">Bamboo Bandit</h3>
                     <p class="product-aka">Bamboo (NEST)</p>
                     <p class="product-desc">Nobody can prove that Maxwell illegally obtained the NEST Bamboo formula, but nobody can explain why his candle smells just like it. White florals, crisp greens, and sparkling citrus create the unmistakable aroma of a luxury hotel lobby, minus the late-checkout fees.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1032,7 +1133,7 @@ function toggleMusic() {
                     <h3 class="product-name">Banana Nut Bread<br>Break-In</h3>
                     <p class="product-aka">Banana Nut Bread</p>
                     <p class="product-desc">Warm bakery gourmand with ripe banana, walnut, nutmeg, sugar, buttery vanilla, and tonka.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1047,7 +1148,7 @@ function toggleMusic() {
                     <h3 class="product-name">Beachwood Crime Wave</h3>
                     <p class="product-aka">Beachwood</p>
                     <p class="product-desc">A soothing coastal-wood scent: sea salt and marine air balanced with grass, sage, moss, and woods. The perfect scent for making waves and breaking laws.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1062,7 +1163,7 @@ function toggleMusic() {
                     <h3 class="product-name">Basil Breakout</h3>
                     <p class="product-aka">Basil Element</p>
                     <p class="product-desc">Basil Breakout is a fresh escape into crushed basil leaves, delivering a bold green aroma with a sweet, lightly spicy edge. The perfect scent for anyone fresh out of the clink and looking to turn over a new leaf.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1077,7 +1178,7 @@ function toggleMusic() {
                     <h3 class="product-name">Bergamot Crime Plot</h3>
                     <p class="product-aka">Bergamot Element</p>
                     <p class="product-desc">Bright, clean citrus with a refined, slightly bitter edge. Fresh, modern, and spa-like. A clean scent with criminal intentions.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1091,7 +1192,7 @@ function toggleMusic() {
                     <h3 class="product-name">Black Currant Black Market</h3>
                     <p class="product-aka">Black Currant Element</p>
                     <p class="product-desc">Deep, juicy cassis balances rich sweetness with a lively tart edge for a bold, modern fruit scent. Wanted on one count of berry bad judgment.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1105,7 +1206,7 @@ function toggleMusic() {
                     <h3 class="product-name">Blue Spruce on the Loose</h3>
                     <p class="product-aka">Blue Spruce</p>
                     <p class="product-desc">The fresh, punchy aroma of blue spruce brings the magic of a winter Christmas tree hunt indoors. A suspicious stump, scattered pine needles, and tiny pawprints are all that's left at the scene.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1119,7 +1220,7 @@ function toggleMusic() {
                     <h3 class="product-name">Brunson Burner</h3>
                     <p class="product-aka">Fireplace Embrace</p>
                     <p class="product-desc">Smoky embers, warm woods, soft amber, and subtle sweet spice. A bold, clutch fragrance with late-game heat. The spark that catches fire in the fourth and powers the comeback.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1133,7 +1234,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cactus Flower &amp; Jade Desert Raid</h3>
                     <p class="product-aka">Cactus Flower &amp; Jade</p>
                     <p class="product-desc">Fresh, green, and just a little wild. Sweet agave and watery aloe blend with crisp green leaves and soft chrysanthemum, while earthy patchouli keeps everything grounded. Smells like a clean desert escape.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1147,7 +1248,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cactus Malpractice</h3>
                     <p class="product-aka">Baja Cactus Bloom</p>
                     <p class="product-desc">Bright, refreshing, and effortlessly inviting. Crisp floral notes blend with a touch of creamy coconut, softened by a warm musk and sandalwood base. Maxwell's not licensed to practice, but nobody's complaining.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1161,7 +1262,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-woody);">Woody &amp; Smoky</span>
                     <h3 class="product-name">Campfire Marshmallow</h3>
                     <p class="product-desc">Cozy smoky-sweet campfire scent with cool ozone/eucalyptus, marshmallow, sugar, embers, oak, and smoke.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1176,7 +1277,7 @@ function toggleMusic() {
                     <h3 class="product-name">Capri Blue</h3>
                     <p class="product-aka">Capri Blue Volcano (Anthropologie)</p>
                     <p class="product-desc">Vibrant tropical citrus with sugared fruit and light greenery. Fresh, energetic, and high-impact.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1190,7 +1291,7 @@ function toggleMusic() {
                     <h3 class="product-name">Caught Pink-Sanded</h3>
                     <p class="product-aka">Pink Sands</p>
                     <p class="product-desc">Bright citrus tones and juicy fruit accents surround this delicate bouquet of sweet florals and fresh greens. Underlying tones of sweet musk, coconut, and spiced vanilla add a calming quality, bringing a taste of tropical paradise.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1204,7 +1305,7 @@ function toggleMusic() {
                     <h3 class="product-name">Certified O.G.</h3>
                     <p class="product-aka">Oatmeal Milk &amp; Honey</p>
                     <p class="product-desc">The <strong>O</strong> is for <em>Oatmeal</em>.<br>The <strong>G</strong> is for <em>Golden Honey</em>.<br>Together with milk and soft almond, they create a warm, comforting blend. Welcome to the cozy side of certified.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1220,7 +1321,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cinnamon Chai Hideaway</h3>
                     <p class="product-aka">Cinnamon Chai</p>
                     <p class="product-desc">The perfect hideout after a successful cinnamon chai heist. Warm cinnamon, cardamom, cloves, vanilla, and cozy spices set the scene for laying low until the heat dies down.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1233,7 +1334,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cinnamon Stick-Up</h3>
                     <p class="product-aka">Cinnamon Stick</p>
                     <p class="product-desc">Bold cinnamon, warm spice, and full-throttle throw. Built to cruise low and fill the whole room.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1248,7 +1349,7 @@ function toggleMusic() {
                     <h3 class="product-name">Citron &amp; Mandarin Manhunt</h3>
                     <p class="product-aka">Citron &amp; Mandarin</p>
                     <p class="product-desc">Bright mandarin, grapefruit, and lemon blend with juicy orange, peach, and a touch of vanilla. The trail was freshly squeezed.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1262,7 +1363,7 @@ function toggleMusic() {
                     <h3 class="product-name">Citronella Goodfella</h3>
                     <p class="product-aka">Citronella</p>
                     <p class="product-desc">Bright lemongrass and zesty citrus blend with a clean herbal base for a crisp, refreshing scent. A made man with a fresh reputation.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1276,7 +1377,7 @@ function toggleMusic() {
                     <h3 class="product-name">Citrus Agave Acquittal</h3>
                     <p class="product-aka">Citrus Agave</p>
                     <p class="product-desc">Juicy orange, grapefruit, mandarin, and tangerine blend with zesty lemon and lime, sweet agave nectar, and a hint of peach for a bright tropical burst. If the peel doesn't fit, you must acquit.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1290,7 +1391,7 @@ function toggleMusic() {
                     <h3 class="product-name">Coconut Element of Surprise</h3>
                     <p class="product-aka">Coconut Element</p>
                     <p class="product-desc">Creamy coconut with soft, nutty undertones creates a smooth, mellow scent that feels like an instant beachside escape. You'll never see it coming.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1304,7 +1405,7 @@ function toggleMusic() {
                     <h3 class="product-name">Coconut Lime Hard Time</h3>
                     <p class="product-aka">Coconut Lime</p>
                     <p class="product-desc">Bright lime and tropical mango blend with coconut, pineapple, and creamy coconut milk over warm tonka bean. Hard time has never smelled this tropical.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1318,7 +1419,7 @@ function toggleMusic() {
                     <h3 class="product-name">Coffee Beans Crime Scene</h3>
                     <p class="product-aka">Coffee Beans</p>
                     <p class="product-desc">Rich aroma of roasted coffee beans. Deep, bold, and grounding. For serious coffee lovers.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1332,7 +1433,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cotton Criminal</h3>
                     <p class="product-aka">Clean Cotton (Yankee Candle)</p>
                     <p class="product-desc">Fresh out of the clink, Maxwell disappears into a field of cotton and somehow comes out smelling completely innocent. Cotton Criminal blends crisp cotton blossoms, airy white florals, bright lemon, leafy greens, and bergamot with soft notes of lily of the valley and rose. Vetiver, cedar, and clean musk linger underneath, capturing the scent of sun-dried linens and fresh air.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1346,7 +1447,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cranberry Woods Stolen Goods</h3>
                     <p class="product-aka">Cranberry Woods</p>
                     <p class="product-desc">Tart cranberry and currants meet warm cinnamon, creamy vanilla, and fresh evergreen notes for a festive scent with just enough edge. Into the woods. Out with the goods.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1360,7 +1461,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cucumber Melon Felon</h3>
                     <p class="product-aka">Cucumber Melon</p>
                     <p class="product-desc">Crisp cucumber and juicy melon blend into a clean, refreshing fragrance. Cool, bright, and breezy, like a chilled sip of summer.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1374,7 +1475,7 @@ function toggleMusic() {
                     <h3 class="product-name">Cypress &amp; Bayberry Burglary</h3>
                     <p class="product-aka">Cypress &amp; Bayberry</p>
                     <p class="product-desc">Fresh eucalyptus, cypress, and bayberry blend with earthy moss, fir, patchouli, and incense for a brisk evergreen fragrance with a dark, sophisticated edge. Breaking and entering never smelled this good.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1389,7 +1490,7 @@ function toggleMusic() {
                     <p class="product-desc">Dark plum, cherry, and orange open with a deep fruitiness, followed by violet and cinnamon over a smooth base of cedar and vanilla. A rich orchard scent with a darker side.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Dragon's Blood -->
@@ -1401,7 +1502,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-spicy);">Bold &amp; Spicy</span>
                     <h3 class="product-name">Dragon's Blood</h3>
                     <p class="product-desc">A potent, heady blend of sweet, spicy, and earthy notes with cedarwood, orange, clove, and patchouli. Bold and commanding.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1416,7 +1517,7 @@ function toggleMusic() {
                     <h3 class="product-name">The Final Rose</h3>
                     <p class="product-aka">Bohemian Rose</p>
                     <p class="product-desc">Free-spirited rose, bright grapefruit, green basil, soft magnolia, and earthy patchouli. A romantic scent with one rose left to give.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1430,7 +1531,7 @@ function toggleMusic() {
                     <h3 class="product-name">Foraged Red Currant Warrant</h3>
                     <p class="product-aka">Foraged Red Currant</p>
                     <p class="product-desc">Tart red currant and mixed berries with green leaves, peppercorn, moss, cedar, and amber. Fresh, modern, not overly sweet. Some scents deserve attention. This one warrants it.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1445,7 +1546,7 @@ function toggleMusic() {
                     <h3 class="product-name">Fraser Fir Fugitive</h3>
                     <p class="product-aka">Fraser Fir</p>
                     <p class="product-desc">Cypress, evergreen, cedar, fir, amber, and moss recreate the scent of a freshly cut Christmas tree. Maxwell stole the tree, but left the scent behind.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1459,7 +1560,7 @@ function toggleMusic() {
                     <h3 class="product-name">Fresh Linen Undercover</h3>
                     <p class="product-aka">Fresh Linen</p>
                     <p class="product-desc">A soft, powdery fragrance of freshly washed cotton linens makes a clean getaway, carried by the gentle breeze of an afternoon wind. Crisp, airy, and irresistibly fresh, this scent leaves no dirty laundry behind. The perfect cover-up for a life of crime.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1473,7 +1574,7 @@ function toggleMusic() {
                     <h3 class="product-name">Garden Mint Prison Stint</h3>
                     <p class="product-aka">Garden Mint</p>
                     <p class="product-desc">Cool mint, eucalyptus, and crisp tomato leaf mingle with sweet anise and soft woods for a fresh, green scent that feels straight from the garden. Hard time has never smelled this fresh.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1489,7 +1590,7 @@ function toggleMusic() {
                     <p class="product-desc">Sweet crystallized ginger, warm spices, citrus, and vanilla bring holiday treats fresh from the kitchen, with a lot more vice involved.</p>
                 </div>
 
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Golden Moon Milk Most Wanted -->
@@ -1502,7 +1603,7 @@ function toggleMusic() {
                     <h3 class="product-name">Golden Moon Milk Most Wanted</h3>
                     <p class="product-aka">Golden Moon Milk</p>
                     <p class="product-desc">Bright bergamot, lemon, and golden turmeric make a clean getaway, while creamy milk, warm cardamom, and lavender provide the perfect hideout. Vanilla, tonka bean, and soft musk cover their tracks.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1519,7 +1620,7 @@ function toggleMusic() {
                     <h3 class="product-name">Grapefruit &amp; Mangosteen Guilty Plea</h3>
                     <p class="product-aka">Grapefruit &amp; Mangosteen</p>
                     <p class="product-desc">Bright, tangy grapefruit blended with sweet exotic mangosteen, peachy notes, and a slight creamy balance.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1535,7 +1636,7 @@ function toggleMusic() {
                     <p class="product-desc">Juicy grapefruit and garden-fresh mint blend with lavender and rhubarb for a cool, energizing summer scent. Fast, fresh, and built for a clean getaway.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
 
@@ -1551,7 +1652,7 @@ function toggleMusic() {
                     <h3 class="product-name">Green Tea &amp; Lemongrass Larceny</h3>
                     <p class="product-aka">Green Tea &amp; Lemongrass</p>
                     <p class="product-desc">Fresh green tea, bright lemongrass, and juicy citrus mingle with jasmine and soft musk for a clean, calming escape. Serenity, acquired illegally.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1565,7 +1666,7 @@ function toggleMusic() {
                     <h3 class="product-name">Himalayan Bamboo Bounty</h3>
                     <p class="product-aka">Himalayan Bamboo</p>
                     <p class="product-desc">Fresh, green, and quietly luxurious, with bamboo foliage and soft florals creating a serene spa-like escape. Some rewards are worth the chase.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1579,7 +1680,7 @@ function toggleMusic() {
                     <h3 class="product-name">House Arrest</h3>
                     <p class="product-aka">White Eucalyptus</p>
                     <p class="product-desc">Marine air, cool spearmint, and eucalyptus settle into sea salt, soft powder, and juniper for a clean, calming scent. Almost comforting enough to make your court-ordered confinement feel voluntary.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1595,7 +1696,7 @@ function toggleMusic() {
                     <p class="product-desc">Tangerine, lemon, pineapple, coconut, rum, and an impending investigation into his alleged criminal activities are Jamaican Maxwell book the first flight out.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Japanese Cherry Blossom Blackmail -->
@@ -1610,7 +1711,7 @@ function toggleMusic() {
                     <p class="product-desc">A clean bouquet of cherry blossom, magnolia, and rose settles into cherry, tonka bean, and sandalwood. Beautiful, delicate, and carrying just enough information to ruin someone's week.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Lawn & Order -->
@@ -1623,7 +1724,7 @@ function toggleMusic() {
                     <h3 class="product-name">Lawn &amp; Order</h3>
                     <p class="product-aka">Fresh Cut Grass</p>
                     <p class="product-desc">Grass and green leaves at the heart, lifted by citrus and moss. A true-to-life homage to the most nostalgic scent of summer. In the lawn-care system, freshly cut grass is considered especially fragrant.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1639,7 +1740,7 @@ function toggleMusic() {
                     <p class="product-desc">Earthy green leaves, apple, berries, and chrysanthemum are wrapped in warm cinnamon, citrus, pecan, and cedar for a rich autumn scent that feels like trouble blowing through the yard.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Leather & Labdanum Money Laundering -->
@@ -1652,7 +1753,7 @@ function toggleMusic() {
                     <h3 class="product-name">Leather &amp; Labdanum Money Laundering</h3>
                     <p class="product-aka">Leather &amp; Labdanum</p>
                     <p class="product-desc">Leather, tobacco, amber, and labdanum create a dark, earthy base lifted by bergamot, clove, lavender, and rose. Dirty money never smelled so clean.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1666,7 +1767,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-soph);">Sophisticated</span>
                     <h3 class="product-name">Library</h3>
                     <p class="product-desc">Notes of aged books, leather, wood, and soft amber. Cozy, atmospheric, and deeply sophisticated.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1680,7 +1781,7 @@ function toggleMusic() {
                     <h3 class="product-name">Lime Basil &amp; <s>Mandalorian</s> Mandarin</h3>
                     <p class="product-aka">Lime Basil &amp; Mandarin (Jo Malone)</p>
                     <p class="product-desc">A bounty of zesty lime, juicy mandarin, and peppery basil, carried in on a cool, crisp breeze. White thyme adds an unexpected herbal twist to this fresh citrus escape. This is the way.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1694,7 +1795,7 @@ function toggleMusic() {
                     <h3 class="product-name">Limoncello Creme Crime Scene</h3>
                     <p class="product-aka">Limoncello Creme</p>
                     <p class="product-desc">Bright citrus and fresh mint melt into sweet cake, creamy butter, warm tonka, and golden honey for an indulgent Italian-inspired treat. No witnesses. No alibi. Plenty of zest.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1708,7 +1809,7 @@ function toggleMusic() {
                     <h3 class="product-name">Lipton Tea Crime Spree</h3>
                     <p class="product-aka">White Tea</p>
                     <p class="product-desc">White tea, bergamot, mandarin, and jasmine create an elegant, uplifting scent with fresh lemongrass and a touch of ginger. The perfect cup of criminali-tea.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1721,7 +1822,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-deep);">Cozy</span>
                     <h3 class="product-name">Maxwell House</h3>
                     <p class="product-desc">Freshly brewed espresso with roasted bean notes and subtle sweetness. Cozy and inviting.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1735,7 +1836,7 @@ function toggleMusic() {
                     <h3 class="product-name">Magnolia &amp; Peony Felony</h3>
                     <p class="product-aka">Magnolia &amp; Peony</p>
                     <p class="product-desc">Magnolia and peony bloom alongside cherry blossom, freesia, and fresh green leaves, softened by warm amber and powder. A felony worth doing time for.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1749,7 +1850,7 @@ function toggleMusic() {
                     <h3 class="product-name">Mango &amp; Gardenia Getaway</h3>
                     <p class="product-aka">Mango &amp; Gardenia</p>
                     <p class="product-desc">Juicy mango and creamy gardenia steal the spotlight, brightened by peach and coconut before settling into soft musk and warm tonka bean. One sweet escape. No return ticket.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1763,7 +1864,7 @@ function toggleMusic() {
                     <h3 class="product-name">Mango &amp; Coconut Milk Mob</h3>
                     <p class="product-aka">Mango &amp; Coconut Milk</p>
                     <p class="product-desc">Fresh mango and tropical fruit meet rich coconut milk and sugar in a creamy, sun-soaked blend. One whiff and you're in too deep.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1779,7 +1880,7 @@ function toggleMusic() {
                     <p class="product-desc">Warm spices, saffron, incense, and smoked paprika create the feel of a bustling Marrakesh souk, grounded by patchouli, vetiver, and tobacco. The market looks legitimate. The paperwork does not.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Maximus -->
@@ -1792,7 +1893,7 @@ function toggleMusic() {
                     <h3 class="product-name">Maximus</h3>
                     <p class="product-aka">Pomegranate &amp; Rose</p>
                     <p class="product-desc">Dark pomegranate and red berries meet velvety rose over a rich, musky base. Bold, commanding, and decadent. A fragrance worthy of the arena.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1807,7 +1908,7 @@ function toggleMusic() {
                     <h3 class="product-name">Maximus Lime</h3>
                     <p class="product-aka">Lemongrass &amp; Lime</p>
                     <p class="product-desc">Freshness, transformed. Maximus Lime combines bright lemongrass and juicy lime with black currant, fresh herbs, patchouli, and light musk for a clean, crisp scent built to take over the room. More than meets the nose.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1823,7 +1924,7 @@ function toggleMusic() {
                     <h3 class="product-name">Mistletoe Mix-Up</h3>
                     <p class="product-aka">Mistletoe</p>
                     <p class="product-desc">Pine, fir, and clove bring holiday warmth to a crisp opening of eucalyptus and camphor, while cedarwood and patchouli provide a rich, grounded finish. Festive enough to make stealing a kiss feel completely acceptable.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1837,7 +1938,7 @@ function toggleMusic() {
                     <h3 class="product-name">Moonflower Nectar Night Heist</h3>
                     <p class="product-aka">Moonflower Nectar</p>
                     <p class="product-desc">Juicy pear and sweet agave blend with delicate rose and cherry blossom, wrapped in airy marine notes, dark musk, amber, and soft powder. The sweetest scores happen after dark.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1851,7 +1952,7 @@ function toggleMusic() {
                     <h3 class="product-name">Moroccan Cashmere Crook</h3>
                     <p class="product-aka">Moroccan Cashmere</p>
                     <p class="product-desc">Soft lavender and vanilla mingle with bergamot and ylang ylang over warm amber, musk, and sandalwood. Some luxuries are simply too tempting to acquire legally.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1865,7 +1966,7 @@ function toggleMusic() {
                     <h3 class="product-name">Moss Wanted</h3>
                     <p class="product-aka">Oakmoss &amp; Amber</p>
                     <p class="product-desc">Bright citrus and sage give way to lavender, earthy oakmoss, warm amber, and tonka for a rich, refined scent that's still at large.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1879,7 +1980,7 @@ function toggleMusic() {
                     <h3 class="product-name">Presumed Incense</h3>
                     <p class="product-aka">Nag Champa Incense</p>
                     <p class="product-desc">A blend of warm sandalwood, exotic florals, and aromatic spices makes a clean getaway, while notes of jasmine, rose, and balsam leave a fragrant trail of evidence. Rich vanilla, earthy patchouli, and soft musk linger at the scene.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1893,7 +1994,7 @@ function toggleMusic() {
                     <h3 class="product-name">Nordic Night Flight</h3>
                     <p class="product-aka">Nordic Night</p>
                     <p class="product-desc">Cool eucalyptus and lavender sweep into crisp pine, cypress, and bayberry, grounded by cedar, rosemary, oakmoss, and peppercorn for a fresh, woodsy winter escape. The night was cold. The trail was hot.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1907,7 +2008,7 @@ function toggleMusic() {
                     <h3 class="product-name">Ocean Breeze Seize</h3>
                     <p class="product-aka">Ocean Breeze</p>
                     <p class="product-desc">Salty ocean air and bright citrus open into fresh marine notes, violet, cotton blossom, musk, and smooth woods for an effortlessly clean, breezy fragrance. Authorities seized everything but the ocean air.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1922,7 +2023,7 @@ function toggleMusic() {
                     <h3 class="product-name">Ocean Mist &amp; Sea Salt Assault</h3>
                     <p class="product-aka">Ocean Mist &amp; Sea Salt (NEST)</p>
                     <p class="product-desc">Crisp ocean mist and mineral sea salt over driftwood, amber, and sandalwood. Clean, airy, and grounding.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1936,7 +2037,7 @@ function toggleMusic() {
                     <h3 class="product-name">Orange Blossom Bust</h3>
                     <p class="product-aka">Orange Blossom</p>
                     <p class="product-desc">Fresh orange blossom and neroli mingle with bergamot, jasmine, and warm sandalwood for a delicate, sophisticated floral. The whole operation went bust at peak bloom.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1950,7 +2051,7 @@ function toggleMusic() {
                     <h3 class="product-name">Organized Pine</h3>
                     <p class="product-aka">Pine Element</p>
                     <p class="product-desc">Fresh pine needles and subtly sweet woods deliver a clean, invigorating aroma. The roots run deep, and the profits stay green.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1964,7 +2065,7 @@ function toggleMusic() {
                     <h3 class="product-name">Peach Nectar Breach</h3>
                     <p class="product-aka">Peach Nectar</p>
                     <p class="product-desc">Ripe peach leads a tropical mix of mango, papaya, pear, banana, and lime, grounded by warm amaretto and tonka bean. No lock could contain something this juicy.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1978,7 +2079,7 @@ function toggleMusic() {
                     <h3 class="product-name">Peach on Earth</h3>
                     <p class="product-aka">Peach</p>
                     <p class="product-desc">Sweet, fresh, and vibrant, just like the scent of freshly picked peaches. Light it up, tune out, and enjoy the good vibes.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -1992,7 +2093,7 @@ function toggleMusic() {
                     <h3 class="product-name">The Perfect Con Man</h3>
                     <p class="product-aka">The Perfect Man</p>
                     <p class="product-desc">Zesty grapefruit, bergamot, and lemon make a charming first impression, while spicy ginger, cool mint, and marine notes work their magic. Rich cedarwood, smoky vetiver, and patchouli seal the deal. It'll sweep you off your feet, then make off with your valuables.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2006,7 +2107,7 @@ function toggleMusic() {
                     <h3 class="product-name">Petrichor Perjury</h3>
                     <p class="product-aka">Petrichor</p>
                     <p class="product-desc">Fresh rain, damp soil, moss, and cool green notes blend with patchouli, cypress, and vetiver for an earthy, atmospheric scent. Caught lying in the rain.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2020,7 +2121,7 @@ function toggleMusic() {
                     <h3 class="product-name">Pineapple Piracy</h3>
                     <p class="product-aka">Pineapple Element</p>
                     <p class="product-desc">Pure, juicy pineapple explodes with tropical sweetness and a slightly tart finish. All that piracy for a little fruity booty.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2034,7 +2135,7 @@ function toggleMusic() {
                     <h3 class="product-name">Pink Sugar Crystal Meth</h3>
                     <p class="product-aka">Pink Sugar Crystals</p>
                     <p class="product-desc">Sweet strawberry, raspberry, and black currant get an extra rush of sugar before melting into vanilla, warm tonka bean, and soft musk. One batch and you'll be hooked.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2048,7 +2149,7 @@ function toggleMusic() {
                     <h3 class="product-name">Pomegranate Cider Insider</h3>
                     <p class="product-aka">Pomegranate Cider</p>
                     <p class="product-desc">Tart pomegranate, cranberry, and red currant mingle with bright lemon peel, warm apple cider, and a touch of spice for a juicy, vibrant twist on classic cider. The sweetest secrets always come from the inside.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2062,7 +2163,7 @@ function toggleMusic() {
                     <h3 class="product-name">Pomegranate Noir Crime Czar</h3>
                     <p class="product-aka">Pomegranate Noir</p>
                     <p class="product-desc">Juicy pomegranate and ripe red berries sink into a dark, musky base for a deep, sultry fragrance with an elegant edge. Every empire has a dark side.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2075,7 +2176,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-spicy);">Warm &amp; Spicy</span>
                     <h3 class="product-name">Cashmere Pumpkin Ponzi Scheme</h3>
                     <p class="product-desc">Upscale autumn pumpkin with green pumpkin vine, cinnamon, clove, smoky embers, moss, and soft caramel. Returns that smell too good to be true.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2089,7 +2190,7 @@ function toggleMusic() {
                     <h3 class="product-name">Pumpkin Chai Fall Guy</h3>
                     <p class="product-aka">Pumpkin Chai</p>
                     <p class="product-desc">Pumpkin, brown sugar, vanilla, and cozy chai spices set the scene. Maxwell set up the fall guy.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2105,7 +2206,7 @@ function toggleMusic() {
                     <p class="product-desc">Warm cardamom, cinnamon, and sugar give way to rich pumpkin and a creamy, buttery pastry-and-vanilla finish. The pastry chef calls it extortion. Maxwell calls it quality control.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Toasted Pumpkin Spice Vice -->
@@ -2120,7 +2221,7 @@ function toggleMusic() {
                     <p class="product-desc">Toasted cinnamon, nutmeg, and clove set the stage for pumpkin and silky buttercream, while smoked embers and vanilla leave behind a warm autumn haze. Sweet enough to lure you in, smoky enough to keep you there.</p>
                 </div>
             
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
 
             <!-- Rosemary Sage Suspect -->
@@ -2133,7 +2234,7 @@ function toggleMusic() {
                     <h3 class="product-name">Rosemary Sage Suspect</h3>
                     <p class="product-aka">Rosemary Sage</p>
                     <p class="product-desc">Rosemary and sage mingle with cooling eucalyptus, crisp pine, and warm cedar for a fresh herbal scent. The evidence was planted.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2147,7 +2248,7 @@ function toggleMusic() {
                     <h3 class="product-name">Sandalwood Safehouse</h3>
                     <p class="product-aka">Sandalwood</p>
                     <p class="product-desc">Creamy, smooth sandalwood with soft woody depth and subtle warmth. Clean yet rich, with a meditative character.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2160,7 +2261,7 @@ function toggleMusic() {
                     <h3 class="product-name">Santal &amp; Coconut Scandal</h3>
                     <p class="product-aka">Santal &amp; Coconut</p>
                     <p class="product-desc">Luxe tropical coconut with a woody, less-sweet base of sandalwood, cedar, and amyris.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2174,7 +2275,7 @@ function toggleMusic() {
                     <h3 class="product-name">Sea Minerals Mastermind</h3>
                     <p class="product-aka">Sea Minerals</p>
                     <p class="product-desc">Crisp ozone and clean linen meet eucalyptus, freesia, and fresh sea salt, softened by airy powder and earthy moss for a cool, sophisticated coastal escape. Clean, calculated, and always one step ahead.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2188,7 +2289,7 @@ function toggleMusic() {
                     <h3 class="product-name">Season's Stealings</h3>
                     <p class="product-aka">Christmas Hearth</p>
                     <p class="product-desc">A festive blend of warm orange, cinnamon, and clove sneaks in from the kitchen, while fresh fir and pine fill the air with Christmas cheer. Rich, smoky notes from a crackling fireplace complete the perfect holiday heist.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2202,7 +2303,7 @@ function toggleMusic() {
                     <h3 class="product-name">Smoke Screen</h3>
                     <p class="product-aka">Smoke Element</p>
                     <p class="product-desc">Smoldering wood, smoky incense, and warm resins create a deep, mysterious fragrance with the nostalgic character of a glowing fireplace. Now you smell it. Now you don't.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2216,7 +2317,7 @@ function toggleMusic() {
                     <h3 class="product-name">Spa Day</h3>
                     <p class="product-aka">Day at the Spa</p>
                     <p class="product-desc">Lemongrass and black currant balanced with hints of patchouli and sugarcane. Calming, clean, and good any time of year.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2229,7 +2330,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-soph);">Sophisticated</span>
                     <h3 class="product-name">Speakeasy</h3>
                     <p class="product-desc">Notes of leather and gin evoke a hidden lounge. A complex, intriguing scent that transforms any space with mysterious and exclusive elegance.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2244,7 +2345,7 @@ function toggleMusic() {
                     <h3 class="product-name">Strawberry Bergamot Mugshot</h3>
                     <p class="product-aka">Strawberry &amp; Bergamot</p>
                     <p class="product-desc">Sweet strawberry meets bright bergamot and fresh green notes, finished with a soft, clean touch. Caught berry-handed and booked.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2258,7 +2359,7 @@ function toggleMusic() {
                     <h3 class="product-name">Sweet Strawberry Stickup</h3>
                     <p class="product-aka">Sweet Strawberry</p>
                     <p class="product-desc">Bright, sweet strawberry with a candy-like profile. Cheerful, fruity, and immediately uplifting.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2271,7 +2372,7 @@ function toggleMusic() {
                     <span class="product-tag" style="background: var(--tag-woody);">Woody &amp; Smoky</span>
                     <h3 class="product-name">Thug Life</h3>
                     <p class="product-desc">Rich tobacco and smoked woods pull up with warm amber for a candle-scent drive-by. Soft on the nose, hard in the streets.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2285,7 +2386,7 @@ function toggleMusic() {
                     <h3 class="product-name">Tonka &amp; Spiced Honey Trap</h3>
                     <p class="product-aka">Spiced Honey &amp; Tonka</p>
                     <p class="product-desc">Golden honey, spice, and tonka unfold over warm amber, smoky oud, musk, and tobacco leaf. The sweetest traps are the hardest to escape.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2299,7 +2400,7 @@ function toggleMusic() {
                     <h3 class="product-name">Vanilla Caramel Cartel</h3>
                     <p class="product-aka">Sweet Vanilla Caramel</p>
                     <p class="product-desc">Creamy vanilla and golden caramel blend with brown sugar, butterscotch, coffee, cinnamon, and chocolate for a rich, decadent gourmand. One whiff and you're in too deep.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2314,7 +2415,7 @@ function toggleMusic() {
                     <h3 class="product-name">Vanilla Vice</h3>
                     <p class="product-aka">Vanilla</p>
                     <p class="product-desc">Rich, creamy, and buttery-smooth with an irresistible sweetness that proves even the simplest pleasures can lead to a life of crime.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2328,7 +2429,7 @@ function toggleMusic() {
                     <h3 class="product-name">Volcanic Sand &amp; Sage Rampage</h3>
                     <p class="product-aka">Volcanic Sand &amp; Sage</p>
                     <p class="product-desc">Fresh sage and chamomile meet juicy pear, delicate lavender and rose, grounded by smoky palo santo and earthy patchouli. Serene yet eruptive.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2342,7 +2443,7 @@ function toggleMusic() {
                     <h3 class="product-name">Walter White Oak &amp; Vanilla</h3>
                     <p class="product-aka">White Oak &amp; Vanilla</p>
                     <p class="product-desc">A carefully calculated blend of smooth white oak, soft woods, creamy vanilla, and subtle amber. Warm, refined, luxurious and made with serious chemistry.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2356,7 +2457,7 @@ function toggleMusic() {
                     <h3 class="product-name">Wassail Out on Bail</h3>
                     <p class="product-aka">Wassail</p>
                     <p class="product-desc">Orange peel, cranberry, red currant, and apple cider mingle with cinnamon, red wine, and warm woods for a rich, festive holiday scent. Out on bail and straight back to the wassail.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2370,7 +2471,7 @@ function toggleMusic() {
                     <h3 class="product-name">Wood Sage &amp; Sea Salt Smuggler</h3>
                     <p class="product-aka">Wood Sage &amp; Sea Salt (Jo Malone)</p>
                     <p class="product-desc">Fresh off the coast, Maxwell slips through crashing waves with a haul of sea salt and wild coastal sage. Cool ocean air mingles with mineral-rich sea salt, earthy sage, and soft woods, capturing the rugged freshness of a windswept shoreline.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2384,7 +2485,7 @@ function toggleMusic() {
                     <h3 class="product-name">Woodland Berries &amp; Sage Road Rage</h3>
                     <p class="product-aka">Woodland Berries &amp; Sage</p>
                     <p class="product-desc">Tart winter fruit and fresh herbs meet evergreen woods, moss, and soft musk for a sophisticated blend that's bright, crisp, and quietly earthy. Peaceful. Refined. Until the road rage began.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2398,7 +2499,7 @@ function toggleMusic() {
                     <h3 class="product-name">Winter Market Pickpocket</h3>
                     <p class="product-aka">Winter Market</p>
                     <p class="product-desc">Fresh greenery, ripe peach, and tart cranberry lead into a cozy blend of holiday spices, creamy coconut, and sweet vanilla. The air smells like Christmas, the market feels magical, and your pockets are suddenly a little lighter.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2412,7 +2513,7 @@ function toggleMusic() {
                     <h3 class="product-name">Work From Home</h3>
                     <p class="product-aka">Stress Relief</p>
                     <p class="product-desc">A soothing blend of mint, citrus, and calming botanicals made for answering one email, turning on the mouse jiggler, and disappearing to a "doctor's appointment" for the rest of the afternoon.</p>
-                    <button class="product-btn">Order This Scent</button>
+                    <button class="product-btn">Add to Cart</button>
                 </div>
             </div>
 
@@ -2511,42 +2612,93 @@ function toggleMusic() {
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
     // â”€â”€ PRODUCT CARD â†’ PRE-CHECK SCENT IN FORM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── CART SYSTEM ──────────────────────────────────────────────────
+    const CART_KEY = 'maxwells_cart';
+    function getCart() {
+        try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+        catch { return []; }
+    }
+    function saveCart(items) {
+        try { localStorage.setItem(CART_KEY, JSON.stringify(items)); }
+        catch {}
+        renderCart();
+    }
+    function addToCart(scent) {
+        const c = getCart();
+        if (!c.includes(scent)) { c.push(scent); saveCart(c); }
+    }
+    function removeFromCart(scent) { saveCart(getCart().filter(s => s !== scent)); }
+    function clearCart() { saveCart([]); }
+    function escH(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function renderCart() {
+        const cart = getCart();
+        const badge    = document.getElementById('cartBadge');
+        const body     = document.getElementById('cartBody');
+        const tally    = document.getElementById('cartTally');
+        const orderBtn = document.getElementById('cartOrderBtn');
+        const clearBtn = document.getElementById('cartClearBtn');
+        if (badge) {
+            badge.textContent = cart.length;
+            badge.classList.toggle('has-items', cart.length > 0);
+        }
+        if (!body) return;
+        if (cart.length === 0) {
+            body.innerHTML = `<div class="cart-empty-state">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <p>Your cart is empty.<br>Add some scents to get started.</p>
+            </div>`;
+            if (tally) tally.textContent = '';
+            if (orderBtn) orderBtn.setAttribute('disabled', '');
+            if (clearBtn) clearBtn.classList.remove('visible');
+        } else {
+            body.innerHTML = cart.map(scent =>
+                `<div class="cart-item">
+                    <span class="cart-item-name">${escH(scent)}</span>
+                    <button class="cart-item-del" data-scent="${scent.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" aria-label="Remove">&#215;</button>
+                </div>`
+            ).join('');
+            body.querySelectorAll('.cart-item-del').forEach(b =>
+                b.addEventListener('click', () => removeFromCart(b.dataset.scent))
+            );
+            if (tally) tally.textContent = `${cart.length} scent${cart.length === 1 ? '' : 's'} selected`;
+            if (orderBtn) orderBtn.removeAttribute('disabled');
+            if (clearBtn) clearBtn.classList.add('visible');
+        }
+    }
+
+    document.getElementById('cartBtn').addEventListener('click', () => {
+        document.getElementById('cartDrawer').classList.add('open');
+        document.getElementById('cartOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    });
+    function closeCartDrawer() {
+        document.getElementById('cartDrawer').classList.remove('open');
+        document.getElementById('cartOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    document.getElementById('cartCloseBtn').addEventListener('click', closeCartDrawer);
+    document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
+    document.getElementById('cartClearBtn').addEventListener('click', clearCart);
+
     document.querySelectorAll('.product-card .product-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const scent = btn.closest('.product-card').dataset.scent;
-            window.location.href = 'order.html?scent=' + encodeURIComponent(scent);
+            addToCart(scent);
+            btn.textContent = 'Added ✓';
+            btn.style.background = 'var(--ember)';
+            btn.style.color = '#fff';
+            setTimeout(() => {
+                btn.textContent = 'Add to Cart';
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 1400);
         });
     });
 
-    // â”€â”€ ORDER FORM â†’ Formspree â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    const orderForm = document.getElementById('orderForm');
-    orderForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = orderForm.querySelector('.btn-submit');
-        btn.textContent = 'Sending…';
-        btn.disabled = true;
+    renderCart();
 
-        const data = new FormData(orderForm);
-        try {
-            const res = await fetch('https://formspree.io/f/xeewbabr', {
-                method: 'POST',
-                body: data,
-                headers: { 'Accept': 'application/json' }
-            });
-            if (res.ok) {
-                orderForm.style.display = 'none';
-                document.getElementById('formSuccess').style.display = 'block';
-            } else {
-                btn.textContent = 'Submit My Order Request';
-                btn.disabled = false;
-                alert('Something went wrong. Please try again or email us directly at ahagisavas@gmail.com');
-            }
-        } catch {
-            btn.textContent = 'Submit My Order Request';
-            btn.disabled = false;
-            alert('Something went wrong. Please try again or email us directly at ahagisavas@gmail.com');
-        }
-    });
+    // â”€â”€ ORDER FORM â†’ Formspree â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 </script>
 
 <script>

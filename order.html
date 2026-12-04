@@ -301,6 +301,7 @@
                 </select>
             </div>
         </div>
+        <div id="cartNotice" style="display:none; padding:11px 16px; margin-bottom:14px; background:rgba(192,57,10,0.08); border:1px solid rgba(192,57,10,0.25); border-radius:4px; font-size:0.82rem; color:#1a0d00; line-height:1.5;"></div>
         <div class="scents-block form-full">
             <span class="scents-label">Scents I'm Interested In:</span>
             <div class="scents-grid">
@@ -321,8 +322,10 @@
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Black Currant Black Market"> Black Currant Black Market</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Brunson Burner"> Brunson Burner</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Cactus Flower &amp; Jade Desert Raid"> Cactus Flower &amp; Jade Desert Raid</label>
+                <label class="scent-chk"><input type="checkbox" name="scents" value="Cactus Malpractice"> Cactus Malpractice</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Campfire Marshmallow"> Campfire Marshmallow</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Capri Blue"> Capri Blue</label>
+                <label class="scent-chk"><input type="checkbox" name="scents" value="Caught Pink-Sanded"> Caught Pink-Sanded</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Cashmere Pumpkin Ponzi Scheme"> Cashmere Pumpkin Ponzi Scheme</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Certified O.G."> Certified O.G.</label>
                 <label class="scent-chk"><input type="checkbox" name="scents" value="Cinnamon Chai Hideaway"> Cinnamon Chai Hideaway</label>
@@ -492,6 +495,7 @@
                 headers: { 'Accept': 'application/json' }
             });
             if (res.ok) {
+                try { localStorage.removeItem('maxwells_cart'); } catch {}
                 orderForm.style.display = 'none';
                 document.getElementById('formSuccess').style.display = 'block';
             } else {
@@ -507,12 +511,38 @@
     });
 </script>
 <script>
-    const params = new URLSearchParams(window.location.search);
-    const preScent = params.get('scent');
-    if (preScent) {
-        const checkbox = document.querySelector(`.scent-chk input[value="${preScent}"]`);
-        if (checkbox) checkbox.checked = true;
-    }
+    (function() {
+        // Load cart items into form
+        var cart = [];
+        try { cart = JSON.parse(localStorage.getItem('maxwells_cart') || '[]'); } catch {}
+
+        // Legacy: also honor ?scent= param
+        var params = new URLSearchParams(window.location.search);
+        var preScent = params.get('scent');
+        if (preScent && !cart.includes(preScent)) cart = [preScent].concat(cart);
+
+        if (cart.length === 0) return;
+
+        cart.forEach(function(scent) {
+            var cb = document.querySelector('.scent-chk input[value="' + scent.replace(/"/g, '\\"') + '"]');
+            if (cb) cb.checked = true;
+        });
+
+        // Auto-set quantity
+        var qty = Math.min(cart.length, 5);
+        var qtyEl = document.getElementById('f-qty');
+        if (qtyEl) {
+            var val = qty >= 5 ? '5+ candles (bulk)' : qty + ' candle' + (qty > 1 ? 's' : '');
+            Array.from(qtyEl.options).forEach(function(o) { if (o.value === val) qtyEl.value = val; });
+        }
+
+        // Show notice
+        var notice = document.getElementById('cartNotice');
+        if (notice) {
+            notice.textContent = cart.length + ' scent' + (cart.length === 1 ? '' : 's') + ' from your cart have been pre-selected below. Review and submit when ready.';
+            notice.style.display = 'block';
+        }
+    })();
 </script>
 </body>
 </html>
