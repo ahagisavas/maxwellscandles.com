@@ -598,6 +598,8 @@
             outline: none; border-color: var(--ember);
         }
         .checkout-textarea { resize: vertical; min-height: 68px; }
+        .co-address-row { display: grid; grid-template-columns: 1fr 54px 72px; gap: 7px; margin-top: 7px; }
+        .co-address-row .checkout-input { width: 100%; }
         .checkout-submit-btn {
             display: block; width: 100%; padding: 13px; background: var(--ember);
             color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.75rem;
@@ -1018,6 +1020,13 @@ function toggleMusic() {
                 <input class="checkout-input" type="email" id="coEmail" name="email" required placeholder="your@email.com">
                 <label class="checkout-label" for="coPhone">Phone</label>
                 <input class="checkout-input" type="tel" id="coPhone" name="phone" placeholder="Optional">
+                <label class="checkout-label">Address <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--lgray);">(Optional)</span></label>
+                <input class="checkout-input" type="text" name="address_street" placeholder="Street Address" style="margin-bottom:7px;">
+                <div class="co-address-row">
+                    <input class="checkout-input" type="text" name="address_city" placeholder="City">
+                    <input class="checkout-input" type="text" name="address_state" placeholder="ST">
+                    <input class="checkout-input" type="text" name="address_zip" placeholder="ZIP">
+                </div>
                 <label class="checkout-label" for="coQty">Quantity per Scent</label>
                 <select class="checkout-select" id="coQty" name="quantity">
                     <option value="1">1</option>
@@ -2776,6 +2785,22 @@ function toggleMusic() {
             if (orderBtn) orderBtn.removeAttribute('disabled');
             if (clearBtn) clearBtn.classList.add('visible');
         }
+        // Sync product card button states permanently
+        document.querySelectorAll('.product-card').forEach(card => {
+            const scent = card.dataset.scent;
+            if (!scent) return;
+            const btn = card.querySelector('.product-btn');
+            if (!btn) return;
+            if (cart.includes(scent)) {
+                btn.textContent = 'Added \u2713';
+                btn.style.background = 'var(--ember)';
+                btn.style.color = '#fff';
+            } else {
+                btn.textContent = 'Add to Cart';
+                btn.style.background = '';
+                btn.style.color = '';
+            }
+        });
     }
 
     function showCartView() {
@@ -2845,16 +2870,7 @@ function toggleMusic() {
 
     document.querySelectorAll('.product-card .product-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const scent = btn.closest('.product-card').dataset.scent;
-            addToCart(scent);
-            btn.textContent = 'Added ✓';
-            btn.style.background = 'var(--ember)';
-            btn.style.color = '#fff';
-            setTimeout(() => {
-                btn.textContent = 'Add to Cart';
-                btn.style.background = '';
-                btn.style.color = '';
-            }, 1400);
+            addToCart(btn.closest('.product-card').dataset.scent);
         });
     });
 
