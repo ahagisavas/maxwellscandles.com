@@ -141,6 +141,7 @@
 
         /* FORM */
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+        .form-row-address { display: grid; grid-template-columns: 1fr 60px 86px; gap: 10px; }
         .form-group { }
         .form-full  { margin-bottom: 14px; }
         .form-group label, .form-full label, .scents-label {
@@ -299,6 +300,15 @@
                     <option>4 candles</option>
                     <option>5+ candles (bulk)</option>
                 </select>
+            </div>
+        </div>
+        <div class="form-full">
+            <label for="f-address-street">Address <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--lgray);">(optional)</span></label>
+            <input type="text" id="f-address-street" name="address_street" placeholder="Street Address" style="margin-bottom:10px;">
+            <div class="form-row-address">
+                <input type="text" name="address_city" placeholder="City">
+                <input type="text" name="address_state" placeholder="State">
+                <input type="text" name="address_zip" placeholder="ZIP">
             </div>
         </div>
         <div id="cartNotice" style="display:none; padding:11px 16px; margin-bottom:14px; background:rgba(192,57,10,0.08); border:1px solid rgba(192,57,10,0.25); border-radius:4px; font-size:0.82rem; color:#1a0d00; line-height:1.5;"></div>
