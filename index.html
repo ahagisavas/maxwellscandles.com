@@ -553,6 +553,72 @@
         .cart-clear-btn.visible { display: block; }
         .cart-clear-btn:hover { color: var(--ember); }
 
+        /* -- CHECKOUT VIEW ------------------------------------------------ */
+        .cart-view {
+            display: flex; flex-direction: column; flex: 1; overflow: hidden;
+        }
+        .checkout-view {
+            display: none; flex-direction: column; flex: 1; overflow: hidden;
+        }
+        .checkout-view.active { display: flex; }
+        .cart-view.hidden { display: none; }
+        .checkout-scroll {
+            flex: 1; overflow-y: auto; padding: 20px 24px;
+        }
+        .checkout-back-btn {
+            background: none; border: none; color: var(--ember);
+            font-size: 0.75rem; font-family: 'Poppins', sans-serif;
+            font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            cursor: pointer; padding: 0 0 12px 0; text-align: left;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .checkout-back-btn:hover { color: var(--ember-d); }
+        .checkout-title {
+            font-family: 'Playfair Display', serif; font-size: 1rem;
+            font-weight: 700; color: var(--charcoal); margin-bottom: 16px;
+        }
+        .checkout-scent-list {
+            font-size: 0.75rem; color: var(--gray); margin-bottom: 16px;
+            padding: 10px 12px; background: rgba(0,0,0,0.04);
+            border-radius: 4px; line-height: 1.6;
+        }
+        .checkout-label {
+            display: block; font-size: 0.72rem; font-family: 'Poppins', sans-serif;
+            font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--gray); margin-bottom: 4px; margin-top: 12px;
+        }
+        .checkout-label:first-of-type { margin-top: 0; }
+        .checkout-input, .checkout-select, .checkout-textarea {
+            width: 100%; padding: 9px 12px; border: 1px solid var(--lgray);
+            border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 0.82rem;
+            background: #fff; color: var(--charcoal); box-sizing: border-box;
+            transition: border-color 0.15s;
+        }
+        .checkout-input:focus, .checkout-select:focus, .checkout-textarea:focus {
+            outline: none; border-color: var(--ember);
+        }
+        .checkout-textarea { resize: vertical; min-height: 68px; }
+        .checkout-submit-btn {
+            display: block; width: 100%; padding: 13px; background: var(--ember);
+            color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.75rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+            border: none; border-radius: 2px; cursor: pointer;
+            transition: filter 0.2s; margin-top: 18px;
+        }
+        .checkout-submit-btn:hover { filter: brightness(1.15); }
+        .checkout-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+        .checkout-success {
+            text-align: center; padding: 32px 16px; display: none;
+            flex-direction: column; align-items: center;
+        }
+        .checkout-success.active { display: flex; }
+        .checkout-success svg { color: var(--ember); margin-bottom: 12px; }
+        .checkout-success h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.05rem;
+            color: var(--charcoal); margin-bottom: 8px;
+        }
+        .checkout-success p { font-size: 0.82rem; color: var(--gray); }
+
         /* â”€â”€ STORY SECTION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .story-section {
             background: linear-gradient(145deg, #2c0e00 0%, #5c2400 45%, #1e0a00 100%);
@@ -923,14 +989,59 @@ function toggleMusic() {
 <div class="cart-overlay" id="cartOverlay"></div>
 <div class="cart-drawer" id="cartDrawer">
     <div class="cart-drawer-head">
-        <span class="cart-drawer-title">Your Cart</span>
+        <span class="cart-drawer-title" id="cartDrawerTitle">Your Cart</span>
         <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
     </div>
-    <div class="cart-body" id="cartBody"></div>
-    <div class="cart-foot">
-        <div class="cart-tally" id="cartTally"></div>
-        <a href="order.html" class="cart-order-btn" id="cartOrderBtn">Place Order</a>
-        <button class="cart-clear-btn" id="cartClearBtn">Clear Cart</button>
+
+    <!-- VIEW 1: Cart -->
+    <div class="cart-view" id="cartView">
+        <div class="cart-body" id="cartBody"></div>
+        <div class="cart-foot">
+            <div class="cart-tally" id="cartTally"></div>
+            <button class="cart-order-btn" id="cartOrderBtn" disabled>Checkout</button>
+            <button class="cart-clear-btn" id="cartClearBtn">Clear Cart</button>
+        </div>
+    </div>
+
+    <!-- VIEW 2: Checkout -->
+    <div class="checkout-view" id="checkoutView">
+        <div class="checkout-scroll">
+            <button class="checkout-back-btn" id="checkoutBackBtn">&#8592; Back to Cart</button>
+            <div class="checkout-title">Complete Your Order</div>
+            <div class="checkout-scent-list" id="checkoutScentList"></div>
+            <form id="checkoutForm" action="https://formspree.io/f/xeewbabr" method="POST">
+                <input type="hidden" name="_subject" value="New Maxwell's Candles Order">
+                <div id="checkoutScentInputs"></div>
+                <label class="checkout-label" for="coName">Name *</label>
+                <input class="checkout-input" type="text" id="coName" name="name" required placeholder="Your full name">
+                <label class="checkout-label" for="coEmail">Email *</label>
+                <input class="checkout-input" type="email" id="coEmail" name="email" required placeholder="your@email.com">
+                <label class="checkout-label" for="coPhone">Phone</label>
+                <input class="checkout-input" type="tel" id="coPhone" name="phone" placeholder="Optional">
+                <label class="checkout-label" for="coQty">Quantity per Scent</label>
+                <select class="checkout-select" id="coQty" name="quantity">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="10+">10+</option>
+                </select>
+                <label class="checkout-label" for="coNotes">Notes</label>
+                <textarea class="checkout-textarea" id="coNotes" name="notes" placeholder="Anything else we should know?"></textarea>
+                <button type="submit" class="checkout-submit-btn" id="checkoutSubmitBtn">Place Order</button>
+            </form>
+            <div class="checkout-success" id="checkoutSuccess">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                <h3>Order Received!</h3>
+                <p>Thanks for your order. We'll be in touch soon to confirm and arrange pickup or delivery.</p>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -2667,6 +2778,27 @@ function toggleMusic() {
         }
     }
 
+    function showCartView() {
+        document.getElementById('cartView').classList.remove('hidden');
+        document.getElementById('checkoutView').classList.remove('active');
+        document.getElementById('cartDrawerTitle').textContent = 'Your Cart';
+    }
+
+    function showCheckoutView() {
+        const cart = getCart();
+        const scentList = document.getElementById('checkoutScentList');
+        const scentInputs = document.getElementById('checkoutScentInputs');
+        scentList.textContent = cart.join(', ');
+        scentInputs.innerHTML = cart.map((s, i) =>
+            `<input type="hidden" name="scent_${i+1}" value="${s.replace(/"/g,'&quot;')}">`
+        ).join('');
+        document.getElementById('cartView').classList.add('hidden');
+        document.getElementById('checkoutView').classList.add('active');
+        document.getElementById('checkoutSuccess').classList.remove('active');
+        document.getElementById('checkoutForm').style.display = '';
+        document.getElementById('cartDrawerTitle').textContent = 'Checkout';
+    }
+
     document.getElementById('cartBtn').addEventListener('click', () => {
         document.getElementById('cartDrawer').classList.add('open');
         document.getElementById('cartOverlay').classList.add('open');
@@ -2676,10 +2808,40 @@ function toggleMusic() {
         document.getElementById('cartDrawer').classList.remove('open');
         document.getElementById('cartOverlay').classList.remove('open');
         document.body.style.overflow = '';
+        showCartView();
     }
     document.getElementById('cartCloseBtn').addEventListener('click', closeCartDrawer);
     document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
     document.getElementById('cartClearBtn').addEventListener('click', clearCart);
+    document.getElementById('cartOrderBtn').addEventListener('click', showCheckoutView);
+    document.getElementById('checkoutBackBtn').addEventListener('click', showCartView);
+
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('checkoutSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        const data = new FormData(this);
+        fetch(this.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+        }).then(r => {
+            if (r.ok) {
+                this.style.display = 'none';
+                document.getElementById('checkoutSuccess').classList.add('active');
+                clearCart();
+            } else {
+                btn.disabled = false;
+                btn.textContent = 'Place Order';
+                alert('Something went wrong. Please try again.');
+            }
+        }).catch(() => {
+            btn.disabled = false;
+            btn.textContent = 'Place Order';
+            alert('Something went wrong. Please try again.');
+        });
+    });
 
     document.querySelectorAll('.product-card .product-btn').forEach(btn => {
         btn.addEventListener('click', () => {
