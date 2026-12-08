@@ -1,7 +1,15 @@
 {
-  "last_updated": "2026-12-07T05:27:50.533002",
-  "event_count": 1,
+  "last_updated": "2026-12-08T01:30:53.981669",
+  "event_count": 2,
   "events": [
+    {
+      "title": "Westwood-Hillsdale, NJ",
+      "description": "Westwood-Hillsdale, NJ|News|5hNew ShopRite Supermarket In Bergen County Announces Grand Opening Date, CelebrationA ShopRite supermarket will hold a grand opening celebration this week with food tastin",
+      "source": "hoboken.patch.com",
+      "url": "https://hoboken.patch.com/",
+      "type": "event",
+      "confidence": "medium"
+    },
     {
       "title": "Intel Drone Show (Check Website)",
       "description": "Potential upcoming drone show - check source for details",
