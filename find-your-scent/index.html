@@ -493,24 +493,38 @@
         /* TAB BAR */
         .tab-bar {
             background: var(--charcoal);
-            border-bottom: 2px solid rgba(232,160,48,0.15);
+            border-bottom: 2px solid rgba(232,160,48,0.12);
             position: sticky; top: var(--nav-h); z-index: 800;
+            padding: 14px 0;
         }
         .tab-bar-inner {
-            max-width: 1100px; margin: 0 auto; padding: 0 40px;
-            display: flex; gap: 0;
+            max-width: 1100px; margin: 0 auto; padding: 0 24px;
+            display: flex; gap: 10px; justify-content: center;
         }
         .tab-btn {
-            font-size: 0.72rem; font-weight: 600;
-            letter-spacing: 0.14em; text-transform: uppercase;
-            color: rgba(255,249,242,0.5);
-            background: none; border: none; cursor: pointer;
-            padding: 18px 28px; border-bottom: 2.5px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
-            margin-bottom: -2px;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.11em; text-transform: uppercase;
+            color: rgba(255,249,242,0.55);
+            background: rgba(255,249,242,0.06);
+            border: 1.5px solid rgba(255,249,242,0.14);
+            border-radius: 100px;
+            cursor: pointer;
+            padding: 10px 18px;
+            display: flex; align-items: center; gap: 7px;
+            transition: color 0.18s, background 0.18s, border-color 0.18s;
+            white-space: nowrap;
         }
-        .tab-btn:hover { color: rgba(255,249,242,0.8); }
-        .tab-btn.active { color: var(--honey); border-bottom-color: var(--honey); }
+        .tab-btn .tab-icon { font-size: 0.95rem; line-height: 1; }
+        .tab-btn:hover {
+            color: rgba(255,249,242,0.9);
+            background: rgba(255,249,242,0.11);
+            border-color: rgba(255,249,242,0.28);
+        }
+        .tab-btn.active {
+            color: var(--charcoal);
+            background: var(--honey);
+            border-color: var(--honey);
+        }
 
         /* INGREDIENT SECTION */
         .ing-section { padding: 72px 0 80px; background: var(--cream); }
@@ -576,6 +590,10 @@
             .inner { padding: 0 20px; }
             .results-grid { padding: 0 20px; }
             .tab-bar-inner { padding: 0 20px; }
+        }
+        @media (max-width: 480px) {
+            .tab-btn { font-size: 0.6rem; padding: 9px 12px; gap: 5px; }
+            .tab-btn .tab-icon { font-size: 0.85rem; }
         }
         @media (max-width: 420px) {
             .smell-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -676,7 +694,7 @@
 <header class="page-header">
     <p class="page-eyebrow">&#9670; Maxwell's Candles &#9670;</p>
     <h1 class="page-title">Your perfect candle is right under your nose.</h1>
-    <p class="page-sub" id="pageSubText">Pick up to 3 scent profiles and we'll help you find it.</p>
+    <p class="page-sub" id="pageSubText">Know exactly what you're after? Pick up to 3 ingredients to find every candle that contains them.</p>
 </header>
 
 <!-- CHEMIST BANNER -->
@@ -690,14 +708,14 @@
 <!-- TAB BAR -->
 <div class="tab-bar">
     <div class="tab-bar-inner">
-        <button class="tab-btn active" data-panel="vibe">By Vibe</button>
-        <button class="tab-btn" data-panel="ingredient">By Ingredient</button>
-        <button class="tab-btn" data-panel="note">By Fragrance Note</button>
+        <button class="tab-btn active" data-panel="ingredient"><span class="tab-icon">🌿</span> By Ingredient</button>
+        <button class="tab-btn" data-panel="vibe"><span class="tab-icon">✦</span> By Vibe</button>
+        <button class="tab-btn" data-panel="note"><span class="tab-icon">🌸</span> By Fragrance Note</button>
     </div>
 </div>
 
 <!-- QUIZ -->
-<section class="quiz-section" id="quizSection">
+<section class="quiz-section hidden" id="quizSection">
     <div class="inner" id="quizStep">
         <div class="quiz-instructions">
             <h2>Let's Narrow Down the Suspects</h2>
@@ -801,7 +819,7 @@
 </section>
 
 <!-- INGREDIENT TAB -->
-<section class="ing-section hidden" id="ingSection">
+<section class="ing-section" id="ingSection">
     <div class="inner">
         <div class="quiz-instructions">
             <h2>Let's Examine the Evidence</h2>
