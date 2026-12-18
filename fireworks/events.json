@@ -1,7 +1,15 @@
 {
-  "last_updated": "2026-12-17T17:46:15.650500",
-  "event_count": 1,
+  "last_updated": "2026-12-18T03:25:11.749376",
+  "event_count": 2,
   "events": [
+    {
+      "title": "Fireworks Shot Over Hudson River On Thursday May Be Heard In NYC, Hoboken, Jersey City",
+      "description": "Hoboken|News|1hFireworks Shot Over Hudson River On Thursday May Be Heard In NYC, Hoboken, Jersey CityHere's why you might hear fireworks over the Hudson River on Thursday.Caren Lissner,Patch Staff",
+      "source": "hoboken.patch.com",
+      "url": "https://hoboken.patch.com/",
+      "type": "fireworks",
+      "confidence": "medium"
+    },
     {
       "title": "Intel Drone Show (Check Website)",
       "description": "Potential upcoming drone show - check source for details",
