@@ -1,18 +1,10 @@
 {
-  "last_updated": "2026-12-19T03:19:07.772324",
-  "event_count": 3,
+  "last_updated": "2026-12-19T16:39:56.635150",
+  "event_count": 2,
   "events": [
     {
       "title": "Fireworks Shot Over Hudson River On Thursday May Be Heard In NYC, Hoboken, Jersey City",
       "description": "Hoboken|News|1dFireworks Shot Over Hudson River On Thursday May Be Heard In NYC, Hoboken, Jersey CityHere's why you might hear fireworks over the Hudson River on Thursday.Caren Lissner,Patch Staff",
-      "source": "hoboken.patch.com",
-      "url": "https://hoboken.patch.com/",
-      "type": "fireworks",
-      "confidence": "medium"
-    },
-    {
-      "title": "\ud83c\udf31 Patch AM: Fireworks Shot Over Hudson River On Thursday May Be Heard In NYC, Hoboken, Jersey City",
-      "description": "Hoboken|News|20h\ud83c\udf31 Patch AM: Fireworks Shot Over Hudson River On Thursday May Be Heard In NYC, Hoboken, Jersey CityComing up on the Hoboken Patch calendar: NJPAC Holiday MarketPatch AM Team,Patch Staff",
       "source": "hoboken.patch.com",
       "url": "https://hoboken.patch.com/",
       "type": "fireworks",
